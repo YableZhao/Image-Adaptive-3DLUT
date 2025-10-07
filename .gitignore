@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.o
+*.egg-info/
+build/
+dist/
+
+# project-specific
+pretrained_models/
+trilinear_cpp/build/
+trilinear_cpp/trilinear.egg-info/
+demo_results/
+
+data(ImageAdaptive3DLUT)/
