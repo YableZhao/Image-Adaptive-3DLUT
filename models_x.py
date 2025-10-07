@@ -129,10 +129,10 @@ class Generator3DLUT_identity(nn.Module):
         lines = file.readlines()
         buffer = np.zeros((3,dim,dim,dim), dtype=np.float32)
 
-        for i in range(0,dim):
+        for k in range(0,dim):
             for j in range(0,dim):
-                for k in range(0,dim):
-                    n = i * dim*dim + j * dim + k
+                for i in range(0,dim):
+                    n = k * dim*dim + j * dim + i
                     x = lines[n].split()
                     buffer[0,i,j,k] = float(x[0])
                     buffer[1,i,j,k] = float(x[1])

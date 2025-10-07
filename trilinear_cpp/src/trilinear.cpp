@@ -9,9 +9,9 @@ int trilinear_forward(torch::Tensor lut, torch::Tensor image, torch::Tensor outp
                       int lut_dim, int shift, float binsize, int width, int height, int batch)
 {
     // Grab the input tensor
-    float * lut_flat = lut.data<float>();
-    float * image_flat = image.data<float>();
-    float * output_flat = output.data<float>();
+    float* lut_flat = lut.data_ptr<float>();
+    float* image_flat = image.data_ptr<float>();
+    float* output_flat = output.data_ptr<float>();
 
     // whether color image
     auto image_size = image.sizes();
@@ -30,9 +30,9 @@ int trilinear_backward(torch::Tensor image, torch::Tensor image_grad, torch::Ten
                        int lut_dim, int shift, float binsize, int width, int height, int batch)
 {
     // Grab the input tensor
-    float * image_grad_flat = image_grad.data<float>();
-    float * image_flat = image.data<float>();
-    float * lut_grad_flat = lut_grad.data<float>();
+    float* image_grad_flat = image_grad.data_ptr<float>();
+    float* image_flat = image.data_ptr<float>();
+    float* lut_grad_flat = lut_grad.data_ptr<float>();
 
     // whether color image
     auto image_size = image.sizes();

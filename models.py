@@ -258,10 +258,10 @@ class Generator3DLUT_identity(nn.Module):
         LUT = file.readlines()
         self.LUT = torch.zeros(3,dim,dim,dim, dtype=torch.float)
 
-        for i in range(0,dim):
+        for k in range(0,dim):
             for j in range(0,dim):
-                for k in range(0,dim):
-                    n = i * dim*dim + j * dim + k
+                for i in range(0,dim):
+                    n = k * dim*dim + j * dim + i
                     x = LUT[n].split()
                     self.LUT[0,i,j,k] = float(x[0])
                     self.LUT[1,i,j,k] = float(x[1])

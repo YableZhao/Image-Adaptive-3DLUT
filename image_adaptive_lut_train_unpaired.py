@@ -159,6 +159,16 @@ def visualize_result(epoch):
 
 def compute_gradient_penalty(D, real_samples, fake_samples):
     """Calculates the gradient penalty loss for WGAN GP"""
+    # Ensure both inputs share the same spatial size to avoid size mismatch
+    target_size = (256, 256)
+    def _resize_256(x):
+        if x.size(2) == target_size[0] and x.size(3) == target_size[1]:
+            return x
+        return F.interpolate(x, size=target_size, mode='bilinear', align_corners=False)
+
+    real_samples = _resize_256(real_samples)
+    fake_samples = _resize_256(fake_samples)
+
     # Random weight term for interpolation between real and fake samples
     alpha = Tensor(np.random.random((real_samples.size(0), 1, 1, 1)))
     # Get random interpolation between real and fake samples

@@ -5,7 +5,7 @@ import numpy as np
 import cv2
 from PIL import Image
 
-from models import *
+from models_x import *
 import torchvision_x_functional as TF_x
 import torchvision.transforms.functional as TF
 
@@ -46,7 +46,7 @@ if cuda:
     criterion_pixelwise.cuda()
 
 # Load pretrained models
-LUTs = torch.load("%s/LUTs.pth" % opt.model_dir)
+LUTs = torch.load("%s/LUTs.pth" % opt.model_dir, map_location="cpu")
 LUT0.load_state_dict(LUTs["0"])
 LUT1.load_state_dict(LUTs["1"])
 LUT2.load_state_dict(LUTs["2"])
@@ -57,7 +57,7 @@ LUT1.eval()
 LUT2.eval()
 #LUT3.eval()
 #LUT4.eval()
-classifier.load_state_dict(torch.load("%s/classifier.pth" % opt.model_dir))
+classifier.load_state_dict(torch.load("%s/classifier.pth" % opt.model_dir, map_location="cpu"))
 classifier.eval()
 
 
@@ -66,7 +66,7 @@ def generate_LUT(img):
     pred = classifier(img).squeeze()
     
     LUT = pred[0] * LUT0.LUT + pred[1] * LUT1.LUT + pred[2] * LUT2.LUT #+ pred[3] * LUT3.LUT + pred[4] * LUT4.LUT
-
+    print(pred)
     return LUT
 
 
@@ -86,11 +86,9 @@ img = img.unsqueeze(0)
 LUT = generate_LUT(img)
 
 # generate image
-result = trilinear_(LUT, img)
+_, result = trilinear_(LUT, img)
 
 # save image
 ndarr = result.squeeze().mul_(255).add_(0.5).clamp_(0, 255).permute(1, 2, 0).to('cpu', torch.uint8).numpy()
 im = Image.fromarray(ndarr)
 im.save('%s/result.jpg' % opt.output_dir, quality=95)
-
-
